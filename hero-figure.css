@@ -2,7 +2,7 @@
    Hero figure — animated cut-out portrait
    Sequence (starts when the hero-visual receives .in, i.e. after the MIKEY loader):
      0.15s  glow disc spins + scales in, dashed rings expand
-     0.85s  figure is "scanned in" from the chair up (clip wipe + cyan scan line)
+     0.85s  figure is "scanned in" from the bottom up (clip wipe + cyan scan line)
      2.2s   one light sweep across the figure, then every ~8s
      2.0s+  chips pop in, sparkles twinkle, figure floats gently
    Everything animates transform / opacity only (plus one clip-path reveal that plays once).
@@ -15,8 +15,8 @@
 
 .stage {
   position: relative;
-  height: min(68svh, 640px);
-  aspect-ratio: 1100 / 1344;
+  height: min(62svh, 590px);
+  aspect-ratio: 1100 / 1189;
   max-width: 100%;
   margin-inline: auto;
   z-index: 2;

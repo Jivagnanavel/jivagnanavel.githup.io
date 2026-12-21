@@ -67,7 +67,7 @@
     function onS() { if (!queued) { queued = true; requestAnimationFrame(check); } }
     window.addEventListener("scroll", onS, { passive: true });
     window.addEventListener("resize", onS, { passive: true });
-    setTimeout(check, root.classList.contains("pt-in") ? 950 : 60);
+    setTimeout(check, root.classList.contains("pt-in") ? 650 : 60);
   })();
 
   /* ---------- Smooth, inertial scrolling (mouse wheel / trackpad) ----------
@@ -99,6 +99,67 @@
     }, { passive: false });
     // anything else that moves the page (keys, scrollbar, anchors, to-top button) re-syncs us
     window.addEventListener("scroll", () => { if (!raf) { target = current = window.scrollY; } }, { passive: true });
+  })();
+
+  /* ---------- Page titles: words rise out of a mask (same effect as the home headline) ---------- */
+  (function splitTitles() {
+    let i;
+    function walk(node, out, cls) {
+      Array.from(node.childNodes).forEach((n) => {
+        if (n.nodeType === 3) {
+          n.textContent.split(/(\s+)/).forEach((w) => {
+            if (!w) return;
+            if (/^\s+$/.test(w)) { out.appendChild(document.createTextNode(" ")); return; }
+            const outer = document.createElement("span"); outer.className = "word";
+            const inner = document.createElement("span"); inner.textContent = w;
+            if (cls) inner.className = cls;
+            inner.style.setProperty("--i", i++);
+            outer.appendChild(inner); out.appendChild(outer);
+          });
+        } else if (n.nodeType === 1) walk(n, out, n.classList.contains("g") ? "g" : cls);
+      });
+    }
+    $$(".page-title").forEach((t) => {
+      const label = t.textContent.replace(/\s+/g, " ").trim();
+      const frag = document.createDocumentFragment();
+      i = 0; walk(t, frag, "");
+      t.textContent = ""; t.appendChild(frag);
+      t.setAttribute("aria-label", label);
+      Array.from(t.children).forEach((c) => c.setAttribute("aria-hidden", "true"));
+    });
+  })();
+
+  /* ---------- Cursor effect (every page, mouse only): glow, ring, dot, click waves ---------- */
+  (function cursorFx() {
+    if (!finePointer || reduceMotion) return;
+    const mk = (cls, html) => { const e = document.createElement("div"); e.className = cls; if (html) e.innerHTML = html; document.body.appendChild(e); return e; };
+    const glow = mk("cur-glow"), ring = mk("cur-ring", "<i></i>"), dot = mk("cur-dot");
+    let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my, gx = mx, gy = my, raf = 0, shown = false;
+    const hot = "a, button, .card, .tool, .chip, input, textarea, [role=button], label";
+
+    function frame() {
+      rx += (mx - rx) * 0.2; ry += (my - ry) * 0.2;
+      gx += (mx - gx) * 0.07; gy += (my - gy) * 0.07;
+      ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+      glow.style.transform = "translate3d(" + gx.toFixed(1) + "px," + gy.toFixed(1) + "px,0)";
+      if (Math.abs(mx - rx) + Math.abs(my - ry) + Math.abs(mx - gx) + Math.abs(my - gy) < 0.6) { raf = 0; return; }
+      raf = requestAnimationFrame(frame);
+    }
+    window.addEventListener("mousemove", (e) => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+      if (!shown) { shown = true; rx = gx = mx; ry = gy = my; root.classList.add("cursor-on"); }
+      ring.classList.toggle("is-link", !!(e.target.closest && e.target.closest(hot)));
+      if (!raf) raf = requestAnimationFrame(frame);
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => { shown = false; root.classList.remove("cursor-on"); });
+    window.addEventListener("mousedown", (e) => {
+      ring.classList.add("is-down");
+      const w = document.createElement("span");
+      w.className = "cur-wave"; w.style.setProperty("--x", e.clientX + "px"); w.style.setProperty("--y", e.clientY + "px");
+      document.body.appendChild(w); setTimeout(() => w.remove(), 950);
+    });
+    window.addEventListener("mouseup", () => ring.classList.remove("is-down"));
   })();
 
   /* ---------- Reveals / counters / bars (start once the page is visible) ---------- */
@@ -167,7 +228,7 @@
   } else {
     if (preloader) preloader.remove();
     // let the curtain start lifting before the first reveals play
-    setTimeout(startReveals, root.classList.contains("pt-in") ? 950 : 0);
+    setTimeout(startReveals, root.classList.contains("pt-in") ? 650 : 0);
   }
 
   /* ---------- Split hero / page-title words into animated words (home) ---------- */
@@ -260,8 +321,13 @@
 
   /* ---------- Particle network (home only): 30fps, squared distances, one path per layer ---------- */
   (function particles() {
-    const canvas = $("#particles");
-    if (!canvas) return;
+    let canvas = $("#particles");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.id = "particles";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.insertBefore(canvas, document.body.firstChild);
+    }
     const ctx = canvas.getContext("2d", { alpha: true });
     let w, h, dpr, pts = [], rgb = "110,160,255", last = 0, raf = 0;
     const mouse = { x: -9999, y: -9999 };
@@ -289,6 +355,8 @@
       for (let i = 0; i < pts.length; i++) {
         const p = pts[i];
         if (!reduceMotion) {
+          const rx = p.x - mouse.x * dpr, ry = p.y - mouse.y * dpr, rd = rx * rx + ry * ry, R = 110 * dpr;
+          if (rd < R * R && rd > 1) { const d = Math.sqrt(rd), f = (1 - d / R) * 1.6 * dpr; p.x += (rx / d) * f; p.y += (ry / d) * f; }
           p.x += p.vx; p.y += p.vy;
           if (p.x < 0 || p.x > w) p.vx *= -1;
           if (p.y < 0 || p.y > h) p.vy *= -1;

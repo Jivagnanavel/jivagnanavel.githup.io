@@ -110,3 +110,11 @@ UPDATE — AI x Design page, heading effect, slower and smoother motion
 - Every heading now wipes in and draws a gradient line under it (base.css "Heading effect", script.js "headingFx").
 - Page transition is slower: base.css (ptCover / ptUncover durations) and transition.js (LEAVE_MS).
 - Mouse-wheel scrolling now glides (script.js "smoothScroll"; lower EASE = slower glide). Touch and keyboard stay native.
+
+
+UPDATE — bean-bag portrait, word-rise titles, cursor effects on every page
+--------------------------------------------------------------------------
+- hero-jiva.webp is now the bean-bag picture (background removed, transparent). Same file name; hero-figure.css aspect updated.
+- Page titles (About, Skills, AI x Design, Projects, Contact, project pages) now rise word by word, like the home headline (script.js "splitTitles").
+- The particle network and the cursor effects now run on every page: glow that follows the mouse, ring + dot, click waves,
+  particles that move away from the cursor (script.js "particles" and "cursorFx", styles at the end of base.css). Mouse only; off on touch and reduced motion.

@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var d = document, root = d.documentElement;
-  var LEAVE_MS = 1250;
+  var LEAVE_MS = 800;
   var labels = {
     index: "Home", about: "About me", skills: "Skills", "ai-design": "AI x Design", projects: "Projects", contact: "Contact",
     starbucks: "Starbucks Campaign", bigthree: "Big Three", boat: "boAt Campaign", travel: "Tourist Travel"
@@ -28,7 +28,7 @@
   if (arrivedByTransition) {
     try { sessionStorage.removeItem("pt"); setLabel(sessionStorage.getItem("pt-label") || ""); } catch (e) {}
     root.classList.add("pt-in");
-    setTimeout(function () { root.classList.remove("pt-in"); }, 2300);
+    setTimeout(function () { root.classList.remove("pt-in"); }, 1600);
   }
   // The MIKEY loader plays once per visit: skip it when moving inside the site, on back/forward, or on a repeat visit.
   if (arrivedByTransition || navType === "back_forward" || seen) root.classList.add("skip-loader");
