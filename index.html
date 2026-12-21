@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jivagnanavel Arunachalam | Portfolio</title>
+  <meta name="description" content="Portfolio of Jivagnanavel Arunachalam: UI/UX Designer, Graphic Artist and Web Developer. Available for freelance and full-time work." />
+  <meta name="theme-color" content="#02040a" />
+
+  <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="home.css" />
+  <link rel="stylesheet" href="hero-figure.css" />
+  <link rel="preload" as="image" href="hero-jiva.webp" type="image/webp" />
+  <script src="transition.js"></script>
+
+  <!-- Apply saved theme before paint (prevents a flash) -->
+  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+</head>
+
+<body id="top" data-page="home">
+  <div class="page-transition" aria-hidden="true"><i class="pt-layer pt-l1"></i><i class="pt-layer pt-l2"></i><span class="pt-label"></span></div>
+  <!-- Preloader -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="pre-word" aria-label="Mikey"><span>M</span><span>I</span><span>K</span><span>E</span><span>Y</span></div>
+  </div>
+
+  <div class="progress" id="progress"></div>
+
+  <!-- Background -->
+  <div class="bg-layer" aria-hidden="true"><div class="bg-grid"></div></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="index.html" class="logo" aria-label="Home">
+      <span class="logo-mark">JA</span>
+      <span class="logo-text">Jivagnanavel</span>
+    </a>
+
+    <nav class="links" id="links" aria-label="Main">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="skills.html">Skills</a>
+      <a href="ai-design.html">AI x Design</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light mode" title="Toggle theme">
+        <span class="thumb"></span>
+        <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ico moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow reveal"><span class="line"></span> UI/UX Designer</p>
+          <h1 class="hero-name">
+            <span class="split">Jivagnanavel</span>
+            <span class="split grad">Arunachalam</span>
+          </h1>
+          <p class="typed-line reveal" style="--d:.5s">
+            I'm a <span class="typed" id="typed"></span><span class="caret"></span>
+          </p>
+          <p class="quote reveal" style="--d:.65s">“Good design is a language, not a style...”</p>
+
+          <div class="hero-cta reveal" style="--d:.8s">
+            <a href="projects.html" class="btn primary magnetic">
+              <span>View my projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="contact.html" class="btn ghost magnetic"><span>Let's talk</span></a>
+            <a href="resume.pdf" class="btn ghost resume magnetic" id="resumeBtn" aria-haspopup="dialog">
+              <span>View Resume</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+            </a>
+          </div>
+
+          <div class="status reveal" style="--d:.95s"><span class="dot"></span> Available for freelance &amp; full-time work</div>
+
+          <div class="stats reveal" style="--d:1.05s">
+            <div><strong data-count="6">0</strong><small>Months internship</small></div>
+            <div><strong data-count="4">0</strong><small>Featured projects</small></div>
+            <div><strong data-count="4">0</strong><small>Core disciplines</small></div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" style="--d:.3s">
+          <div class="stage" id="heroStage">
+            <div class="hl l-back">
+              <div class="ring r1"></div>
+              <div class="ring r2"></div>
+              <div class="disc"><i class="disc-sweep"></i></div>
+              <div class="ground"></div>
+            </div>
+
+            <div class="hl l-fig">
+              <div class="fig-clip">
+                <div class="fig-float">
+                  <img class="fig-img" src="hero-jiva.webp" width="1100" height="1344" alt="Illustrated portrait of Jivagnanavel Arunachalam seated on a wire chair" fetchpriority="high" decoding="async" />
+                  <span class="fig-shine" aria-hidden="true"></span>
+                </div>
+                <i class="scan" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <div class="hl l-fx" aria-hidden="true">
+              <span class="spark s1"></span><span class="spark s2"></span><span class="spark s3"></span>
+              <span class="spark s4"></span><span class="spark s5"></span><span class="spark s6"></span>
+            </div>
+
+            <div class="hl l-chips">
+              <span class="hchip k1"><span class="float-chip">Figma</span></span>
+              <span class="hchip k2"><span class="float-chip">UI / UX</span></span>
+              <span class="hchip k3"><span class="float-chip">HTML · CSS · JS</span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="about.html" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+  </main>
+
+  <footer class="footer site-footer">
+  <div class="container footer-main">
+    <div class="footer-brand">
+      <a href="index.html" class="logo" aria-label="Jivagnanavel home"><span class="logo-mark">JA</span><span class="logo-text">Jivagnanavel</span></a>
+      <p>UI/UX Designer · Graphic Artist · Web Developer</p>
+      <p class="footer-note">Thoughtful design. Clear experiences. Meaningful digital work.</p>
+    </div>
+    <div class="footer-column">
+      <h3>Explore</h3>
+      <a href="index.html">Home</a><a href="about.html">About Me</a><a href="skills.html">Skills</a><a href="ai-design.html">AI x Design</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-column footer-contact">
+      <h3>Get in touch</h3>
+      <a href="tel:+919345032353">+91 9345032353</a>
+      <a href="mailto:jivagnanavel007@gmail.com">jivagnanavel007@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jivagnanavel-r-a-b30b9b453?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+  <div class="container footer-bottom"><span>© <span id="year"></span> Jivagnanavel Arunachalam</span><span>Designed &amp; built with care.</span><a href="#top" class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
+</footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="hero-fx.js"></script>
+</body>
+</html>

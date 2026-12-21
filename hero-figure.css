@@ -1,0 +1,188 @@
+/* =========================================================
+   Hero figure — animated cut-out portrait
+   Sequence (starts when the hero-visual receives .in, i.e. after the MIKEY loader):
+     0.15s  glow disc spins + scales in, dashed rings expand
+     0.85s  figure is "scanned in" from the chair up (clip wipe + cyan scan line)
+     2.2s   one light sweep across the figure, then every ~8s
+     2.0s+  chips pop in, sparkles twinkle, figure floats gently
+   Everything animates transform / opacity only (plus one clip-path reveal that plays once).
+   Mouse parallax is driven by hero-fx.js, which writes the layer transforms directly.
+   The light sweeps only exist while they play (hero-fx.js toggles .sweeping), so the masked
+   layers cost nothing the rest of the time.
+   ========================================================= */
+
+.hero-visual { min-height: 0; }
+
+.stage {
+  position: relative;
+  height: min(68svh, 640px);
+  aspect-ratio: 1100 / 1344;
+  max-width: 100%;
+  margin-inline: auto;
+  z-index: 2;
+}
+
+/* parallax layers (depth in px of travel): transforms are written by hero-fx.js */
+.hl { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+
+/* ---------- Disc behind the figure ---------- */
+.disc {
+  position: absolute; left: 50%; top: 13%;
+  width: 84%; aspect-ratio: 1; margin-left: -42%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 28%, #5eead4 0%, #1b7f86 22%, #123a63 52%, #07102a 100%);
+  box-shadow: 0 0 70px var(--glow), inset 0 0 60px rgba(94, 234, 212, .18);
+  overflow: hidden;
+}
+/* rotating ring highlight */
+.disc::before {
+  content: ""; position: absolute; inset: -30%;
+  background: conic-gradient(from 0deg, transparent 0 55%, rgba(94,234,212,.55) 72%, transparent 88%);
+  animation: orbitSpin 7s linear infinite; will-change: transform;
+  -webkit-mask: radial-gradient(circle, transparent 0 56%, #000 57% 59%, transparent 60%);
+          mask: radial-gradient(circle, transparent 0 56%, #000 57% 59%, transparent 60%);
+}
+/* faint concentric rings */
+.disc::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-radial-gradient(circle at 50% 50%, transparent 0 26px, rgba(150,255,235,.10) 27px 28px);
+}
+.disc-sweep {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.16) 50%, transparent 62%);
+  transform: translateX(-120%);
+}
+
+.ring {
+  position: absolute; left: 50%; top: 13%; border-radius: 50%;
+  border: 1px dashed var(--border);
+  height: 96px; /* flat orbit ellipse: this is the look of the original page */
+  will-change: transform;
+}
+.ring::after {
+  content: ""; position: absolute; top: 10%; left: 12%; width: 11px; height: 11px; border-radius: 50%;
+  background: var(--accent-2); box-shadow: 0 0 18px var(--accent-2);
+}
+.r1 { width: 98%; margin-left: -49%; margin-top: -7%; }
+.r2 { width: 112%; margin-left: -56%; margin-top: -14%; }
+.r2::after { top: auto; bottom: 14%; left: auto; right: 10%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+
+.ground {
+  position: absolute; left: 20%; bottom: 0; width: 66%; height: 6%;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0,0,0,.55), rgba(0,0,0,.2) 45%, transparent 72%);
+}
+:root[data-theme="light"] .ground { background: radial-gradient(ellipse at 50% 50%, rgba(10,30,90,.35), rgba(10,30,90,.12) 45%, transparent 72%); }
+
+/* ---------- Figure ---------- */
+.fig-clip { position: absolute; inset: 0; }
+.fig-float { position: absolute; inset: 0; }
+.fig-img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block;
+  user-select: none; -webkit-user-drag: none;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, .45));
+}
+/* a light sweep that only lights up the figure (masked with the cut-out itself) */
+.fig-shine {
+  display: none; position: absolute; inset: 0; overflow: hidden;
+  -webkit-mask: url(hero-jiva.webp) center / contain no-repeat;
+          mask: url(hero-jiva.webp) center / contain no-repeat;
+}
+.fig-shine::before {
+  content: ""; position: absolute; top: -10%; bottom: -10%; left: 0; width: 60%;
+  background: linear-gradient(100deg, transparent 0%, rgba(160,235,255,.10) 30%, rgba(255,255,255,.30) 50%, rgba(160,235,255,.10) 70%, transparent 100%);
+  transform: translateX(-130%) skewX(-12deg);
+}
+
+/* the masked light sweep is only in the page while it plays */
+.hero-visual.sweeping .fig-shine { display: block; }
+
+/* scan line that travels up with the wipe */
+.scan { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.scan::before {
+  content: ""; position: absolute; left: -6%; right: -6%; top: 0; height: 3px; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--accent-2) 20%, #fff 50%, var(--accent-2) 80%, transparent);
+  box-shadow: 0 0 22px 4px var(--accent-2), 0 0 60px 10px var(--glow);
+}
+.scan::after { /* soft trail below the line */
+  content: ""; position: absolute; left: -6%; right: -6%; top: 3px; height: 90px;
+  background: linear-gradient(to bottom, rgba(34,211,238,.28), transparent);
+}
+
+/* ---------- Chips ---------- */
+.hchip { position: absolute; display: block; }
+.hchip .float-chip { position: static; display: inline-block; white-space: nowrap; will-change: transform; }
+.hchip.k1 { top: 20%; left: -2%; }
+.hchip.k2 { top: 56%; right: -5%; }
+.hchip.k3 { bottom: 9%; left: 0; }
+.hchip.k2 .float-chip { animation-delay: -2s; }
+.hchip.k3 .float-chip { animation-delay: -4s; }
+
+/* ---------- Sparkles ---------- */
+.spark { position: absolute; width: 14px; height: 14px; opacity: 0; }
+.spark::before, .spark::after {
+  content: ""; position: absolute; left: 50%; top: 50%; border-radius: 2px;
+  background: linear-gradient(var(--accent-2), #fff);
+}
+.spark::before { width: 2px; height: 100%; margin-left: -1px; margin-top: -7px; }
+.spark::after  { width: 100%; height: 2px; margin-top: -1px; margin-left: -7px; }
+.s1 { top: 6%;  left: 22%; }
+.s2 { top: 12%; right: 12%; width: 10px; height: 10px; }
+.s3 { top: 40%; left: -3%; width: 9px; height: 9px; }
+.s4 { top: 46%; right: -2%; }
+.s5 { bottom: 24%; left: 10%; width: 11px; height: 11px; }
+.s6 { bottom: 14%; right: 14%; width: 9px; height: 9px; }
+
+/* =========================================================
+   Entrance sequence (runs once .hero-visual gets .in)
+   ========================================================= */
+.hero-visual.in .disc   { animation: discIn 1.15s cubic-bezier(.2, .9, .25, 1) .15s both; }
+.hero-visual.in .r1     { animation: ringIn 1.2s var(--ease) .35s both, orbitSpin 46s linear 1.6s infinite; }
+.hero-visual.in .r2     { animation: ringIn 1.3s var(--ease) .5s both, orbitSpin 70s linear 1.8s infinite reverse; }
+.hero-visual.in .ground { animation: groundIn .9s ease 1.6s both; }
+
+.hero-visual.in .fig-clip { animation: figWipe 1.45s cubic-bezier(.65, 0, .2, 1) .85s both; }
+.hero-visual.in .fig-float { animation: figRise 1.45s cubic-bezier(.2, .8, .2, 1) .85s both, figFloat 6.5s ease-in-out 2.4s infinite; }
+.hero-visual.in .scan  { animation: scanUp 1.45s cubic-bezier(.65, 0, .2, 1) .85s both; }
+.hero-visual.sweeping .fig-shine::before { animation: shine 1.8s ease-in-out both; }
+.hero-visual.sweeping .disc-sweep { animation: shineDisc 1.8s ease-in-out both; }
+
+.hero-visual.in .hchip { animation: chipIn .8s cubic-bezier(.2, 1.3, .3, 1) both; }
+.hero-visual.in .k1 { animation-delay: 2.0s; }
+.hero-visual.in .k2 { animation-delay: 2.2s; }
+.hero-visual.in .k3 { animation-delay: 2.4s; }
+
+.hero-visual.in .spark { animation: twinkle 3.4s ease-in-out infinite; }
+.hero-visual.in .s1 { animation-delay: 2.0s; } .hero-visual.in .s2 { animation-delay: 2.6s; }
+.hero-visual.in .s3 { animation-delay: 3.1s; } .hero-visual.in .s4 { animation-delay: 2.3s; }
+.hero-visual.in .s5 { animation-delay: 3.5s; } .hero-visual.in .s6 { animation-delay: 2.9s; }
+
+@keyframes discIn   { from { transform: scale(.15) rotate(-140deg); opacity: 0; } 60% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes ringIn   { from { transform: scale(.4) rotate(-90deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+@keyframes groundIn { from { transform: scaleX(.3); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes figWipe  { from { clip-path: inset(100% -10% 0 -10%); } to { clip-path: inset(-10% -10% -10% -10%); } }
+@keyframes figRise  { from { transform: translateY(36px) scale(.96); filter: brightness(1.7) saturate(.5); } to { transform: none; filter: none; } }
+@keyframes figFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes scanUp   { 0% { transform: translateY(100%); opacity: 1; } 92% { opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+@keyframes shine    { from { transform: translateX(-130%) skewX(-12deg); } to { transform: translateX(330%) skewX(-12deg); } }
+@keyframes shineDisc{ from { transform: translateX(-120%); } to { transform: translateX(120%); } }
+@keyframes chipIn   { from { transform: scale(.4) translateY(18px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes twinkle  { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0); } 45% { opacity: 1; transform: scale(1) rotate(45deg); } 70% { opacity: 0; transform: scale(.4) rotate(90deg); } }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero-visual { min-height: 0; margin-bottom: 8px; }
+  .stage { height: min(46svh, 420px); }
+  .hchip.k1 { left: 0; } .hchip.k2 { right: 0; } .hchip.k3 { left: 2%; }
+}
+@media (max-width: 420px) {
+  .stage { height: min(42svh, 360px); }
+}
+
+/* ---------- Reduced motion: show the finished composition ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual .fig-clip, .hero-visual .fig-float, .hero-visual .scan,
+  .hero-visual .disc, .hero-visual .ring, .hero-visual .hchip, .hero-visual .ground { animation: none !important; }
+  .scan, .spark { display: none; }
+  .fig-shine::before, .disc-sweep, .disc::before { animation: none !important; }
+}

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Big Three Anime Store | Jivagnanavel Arunachalam</title>
+  <meta name="description" content="Big Three anime store: e-commerce website design with six screens, designed in Figma." />
+  <meta name="theme-color" content="#02040a" />
+  <link rel="preload" href="fonts/montserrat-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="base.css" />
+  <link rel="stylesheet" href="inner.css" />
+  <script src="transition.js"></script>
+  <script>document.documentElement.classList.add("js");</script>
+  <script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+</head>
+<body id="top" data-page="projects">
+  <div class="page-transition" aria-hidden="true"><i class="pt-layer pt-l1"></i><i class="pt-layer pt-l2"></i><span class="pt-label"></span></div>
+  <div class="progress" id="progress"></div>
+  <div class="bg-layer" aria-hidden="true"><div class="bg-grid"></div></div>
+
+  <header class="nav" id="nav">
+    <a href="index.html" class="logo" aria-label="Home">
+      <span class="logo-mark">JA</span>
+      <span class="logo-text">Jivagnanavel</span>
+    </a>
+
+    <nav class="links" id="links" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="skills.html">Skills</a>
+      <a href="ai-design.html">AI x Design</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch between dark and light mode" title="Toggle theme">
+        <span class="thumb"></span>
+        <svg class="ico sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="ico moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="container">
+      <header class="page-head">
+        <p class="crumb"><a href="index.html">Home</a><i></i><a href="projects.html">Projects</a><i></i><b>Big Three Anime Store</b></p>
+        <span class="chip">E-commerce website</span>
+        <h1 class="page-title">Big Three Anime <span class="g">Store</span></h1>
+        <p class="page-lead">A dark, collector-focused online store for anime figures, toys, manga and cartoon merchandise, designed screen by screen in Figma.</p>
+      </header>
+
+      <div class="cover reveal"><img src="bigthree-home.jpg" alt="Big Three home page with Brand New Big Three hero banner and Top Flash Deals" decoding="async" fetchpriority="high" /></div>
+      <div class="meta-strip reveal"><div><small>Role</small><strong>UI / Web design</strong></div><div><small>Tool</small><strong>Figma</strong></div><div><small>Screens</small><strong>6</strong></div><div><small>Type</small><strong>E-commerce</strong></div></div>
+
+      <section class="block">
+        <div class="block-head reveal"><span class="num">01</span><span class="label">The screens</span></div>
+        <h2 class="reveal">From first banner to checkout-ready product page.</h2>
+        <p class="intro reveal">Six screens cover the full shopping journey: home, figures, toys, manga, a browse-by-universe page and a product detail page. Tap any screen to view it full size.</p>
+        <div class="gallery">
+<figure class="reveal"><img alt="Big Three home page" decoding="async" src="bigthree-home.jpg"/><figcaption><b>01</b><span>Home — hero banner and Top Flash Deals</span></figcaption></figure>
+<figure class="reveal"><img alt="Anime Figures Collection page with filter chips and product grid" decoding="async" loading="lazy" src="bigthree-figures.jpg"/><figcaption><b>02</b><span>Figures — filter by pose, size and edition</span></figcaption></figure>
+<figure class="reveal"><img alt="Toys and Accessories page" decoding="async" loading="lazy" src="bigthree-toys.jpg"/><figcaption><b>03</b><span>Toys &amp; Accessories — RC, plush, school kits, keychains</span></figcaption></figure>
+<figure class="reveal"><img alt="Manga Library page with genre filters" decoding="async" loading="lazy" src="bigthree-manga.jpg"/><figcaption><b>04</b><span>Manga Library — genre filters and read-now cards</span></figcaption></figure>
+<figure class="reveal"><img alt="Browse by Universe page with One Piece, Naruto, Bleach, Dragon Ball, Marvel, DC and Cartoon" decoding="async" loading="lazy" src="bigthree-universe.jpg"/><figcaption><b>05</b><span>Browse by Universe — shop by franchise</span></figcaption></figure>
+<figure class="reveal"><img alt="Big Three Collector Resin Statue product detail page" decoding="async" loading="lazy" src="bigthree-product.jpg"/><figcaption><b>06</b><span>Product detail — pose edition, add to cart, wishlist</span></figcaption></figure>
+</div>
+      </section>
+
+      <section class="block">
+        <div class="block-head reveal"><span class="num">02</span><span class="label">Design decisions</span></div>
+        <h2 class="reveal">Built so collectors can find the right piece fast.</h2>
+        <div class="points"><div class="point card reveal"><b>01</b><h3>Clear category navigation</h3><p>Figures, Toys, Manga and Anime sit in one persistent top bar, with Wishlist and a live cart count always in reach.</p></div><div class="point card reveal"><b>02</b><h3>Filter chips on every list</h3><p>Pose, size, edition and genre filters sit directly above the grid so shoppers can narrow results without leaving the page.</p></div><div class="point card reveal"><b>03</b><h3>Offer badges that stand out</h3><p>Bright 35%, 45% and 54% offer tags on a dark card give deals instant visibility without cluttering the product image.</p></div><div class="point card reveal"><b>04</b><h3>Focused product page</h3><p>Large imagery, price with the old price struck through, edition choices and a full-width Add to Cart keep the buying decision simple.</p></div></div>
+      </section>
+
+      <section class="block">
+        <div class="block-head reveal"><span class="num">03</span><span class="label">Visual direction</span></div>
+        <h2 class="reveal">Midnight navy. Electric blue. A warm offer accent.</h2>
+        <p class="intro reveal">A deep navy canvas lets the colourful figures and covers pop, electric blue drives every action, and amber is reserved for offers.</p>
+        <div class="palette reveal"><div><div class="swatch" style="background:#090c1d"></div><div class="swatch-label">Midnight</div></div><div><div class="swatch" style="background:#1c49c8"></div><div class="swatch-label">Royal blue</div></div><div><div class="swatch" style="background:#3eb9f2"></div><div class="swatch-label">Sky blue</div></div><div><div class="swatch" style="background:#eda211"></div><div class="swatch-label">Offer amber</div></div><div><div class="swatch" style="background:#ffffff"></div><div class="swatch-label">White</div></div></div>
+      </section>
+
+      <a class="card next-project reveal" href="boat.html">
+        <div><small>Next project</small><strong>boAt Ad Campaign</strong></div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer class="footer site-footer">
+    <div class="container footer-main">
+      <div class="footer-brand">
+        <a href="index.html" class="logo" aria-label="Jivagnanavel home"><span class="logo-mark">JA</span><span class="logo-text">Jivagnanavel</span></a>
+        <p>UI/UX Designer · Graphic Artist · Web Developer</p>
+        <p class="footer-note">Thoughtful design. Clear experiences. Meaningful digital work.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Explore</h3>
+        <a href="index.html">Home</a><a href="about.html">About Me</a><a href="skills.html">Skills</a><a href="ai-design.html">AI x Design</a><a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-column footer-contact">
+        <h3>Get in touch</h3>
+        <a href="tel:+919345032353">+91 9345032353</a>
+        <a href="mailto:jivagnanavel007@gmail.com">jivagnanavel007@gmail.com</a>
+        <a href="https://www.linkedin.com/in/jivagnanavel-r-a-b30b9b453?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_android" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      </div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Jivagnanavel Arunachalam</span><span>Designed &amp; built with care.</span><a href="#top" class="footer-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a></div>
+  </footer>
+
+  <button class="to-top" id="toTop" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+  <script src="detail.js"></script>
+</body>
+</html>
